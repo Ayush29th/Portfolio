@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 // Path Lost in the Mist — Ayush Pratap Singh</title>
+  <meta name="description" content="404 — The requested scroll could not be found in the dojo archive." />
+  <meta name="theme-color" content="#F3E7CC" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3E7CC'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23D9383A'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%231C1D21' stroke-width='3'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Shojumaru&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-parchment: #F3E7CC;
+      --bg-card: #EAE0C8;
+      --ink-black: #1C1D21;
+      --crimson-sun: #D9383A;
+      --text-muted: #5A554C;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background-color: var(--bg-parchment);
+      color: var(--ink-black);
+      font-family: "Space Mono", monospace;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .washi-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.085;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .bg-sun-svg {
+      position: fixed;
+      width: clamp(260px, 44vw, 460px);
+      height: auto;
+      z-index: 1;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+
+    .lost-scroll {
+      position: relative;
+      z-index: 3;
+      width: min(640px, 100%);
+      background-color: rgba(234, 224, 200, 0.94);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 6px 6px 0 var(--crimson-sun);
+      padding: clamp(2rem, 5vw, 3.25rem);
+      text-align: center;
+    }
+
+    .lost-stamp {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--crimson-sun);
+      color: var(--crimson-sun);
+      font-family: "Noto Serif JP", serif;
+      font-weight: 700;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      transform: rotate(-6deg);
+      user-select: none;
+    }
+
+    .lost-kicker {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      background-color: var(--ink-black);
+      color: var(--bg-parchment);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+    }
+
+    .lost-heading {
+      margin: 0 0 0.85rem;
+      font-family: "Shojumaru", "Syne", sans-serif;
+      font-size: clamp(1.75rem, 4.6vw, 2.95rem);
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      color: var(--ink-black);
+    }
+
+    .lost-copy {
+      margin: 0 auto 1.75rem;
+      max-width: 46ch;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .return-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.45rem;
+      background-color: var(--ink-black);
+      color: var(--bg-parchment);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 4px 4px 0 var(--crimson-sun);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .return-btn:hover,
+    .return-btn:focus-visible {
+      background-color: var(--crimson-sun);
+      box-shadow: 4px 4px 0 var(--ink-black);
+      transform: translate(-2px, -2px);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="washi-grain" aria-hidden="true"></div>
+
+  <!-- Rising Crimson Sun & Minimal Torii Backdrop -->
+  <svg class="bg-sun-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <circle cx="200" cy="200" r="176" fill="#D9383A" />
+    <path d="M126 246 Q200 256 274 246 L278 253 Q200 262 122 253 Z" fill="#1C1D21" />
+    <rect x="140" y="274" width="120" height="6" fill="#1C1D21" />
+    <rect x="154" y="256" width="9" height="84" fill="#1C1D21" />
+    <rect x="237" y="256" width="9" height="84" fill="#1C1D21" />
+  </svg>
+
+  <main class="lost-scroll">
+    <div class="lost-stamp" aria-hidden="true" title="Lost in the mist">迷子</div>
+    <div class="lost-kicker">ERROR_SCROLL // ARCHIVE_MISS</div>
+    <h1 class="lost-heading">404 // PATH LOST IN THE MIST</h1>
+    <p class="lost-copy">
+      The scroll or route you requested does not exist in this archive. Step back through the Torii gate to return to the main dojo.
+    </p>
+    <a href="/" class="return-btn" aria-label="Return to Dojo home page">[ RETURN TO DOJO &rarr; ]</a>
+  </main>
+</body>
+</html>

@@ -1,394 +1,924 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="day">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Ayush Pratap Singh</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@300;400;500;700;800;900&family=Zodiak:ital,wght@0,300;1,300;1,700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush Pratap Singh — Full-Stack Developer &amp; Cinematic Video Editor</title>
+  <meta
+    name="description"
+    content="Portfolio of Ayush Pratap Singh — Full-Stack Developer &amp; Cinematic Video Editor building scalable web apps, AI workflows, and high-retention visual edits."
+  />
+  <meta name="theme-color" content="#F3E7CC" />
+
+  <!-- Open Graph & Twitter Card Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ayush Pratap Singh — Full-Stack Developer &amp; Cinematic Video Editor" />
+  <meta
+    property="og:description"
+    content="Portfolio of Ayush Pratap Singh — Full-Stack Developer &amp; Cinematic Video Editor building scalable web apps, AI workflows, and high-retention visual edits."
+  />
+  <meta property="og:url" content="https://ayush-pratap.netlify.app/" />
+  <meta property="og:image" content="./preview.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ayush Pratap Singh — Full-Stack Developer &amp; Cinematic Video Editor" />
+  <meta
+    name="twitter:description"
+    content="Portfolio of Ayush Pratap Singh — Full-Stack Developer &amp; Cinematic Video Editor."
+  />
+  <meta name="twitter:image" content="./preview.png" />
+
+  <!-- Inline SVG Favicon: Vermilion Crimson Sun with Sumi-Ink Inner Ring -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3E7CC'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23D9383A'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%231C1D21' stroke-width='3'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Shojumaru, Syne (700/800), Noto Serif JP (700), Space Mono, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shojumaru&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Subtle Washi Paper Grain Overlay -->
+  <div class="washi-grain" aria-hidden="true"></div>
 
-<!-- CURSOR -->
-<div id="mag"><div id="mag-inner"></div></div>
-<!-- SCROLL PROGRESS -->
-<div id="bar"></div>
+  <!-- Ambient Sakura (Day) / Rising Ember (Night Ronin) Canvas -->
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
 
-<!-- ── NAV ── -->
-<nav id="nav">
-  <a href="#" class="logo">Ayush<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Work</a></li>
-    <li><a href="#video">Edits</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="nav-btn" onclick="openPop()">Hire Me</button>
-  <button class="ham" onclick="openMob()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+  <a class="skip-link" href="#about">SKIP TO SCROLL</a>
 
-<!-- ── HERO ── -->
-<section class="hero">
-  <canvas id="heroCanvas"></canvas>
-  <div class="hero-tag">Developer &amp; Video Editor &mdash; Kanpur, India</div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Available for work &nbsp;&middot;&nbsp; 2025</div>
-    <h1 class="hero-h1">
-      <span class="line1" id="sc1">AYUSH</span>
-      <span class="line2"><em id="sc2">Pratap</em></span>
-      <span class="line3" id="sc3">SINGH</span>
-    </h1>
-    <div class="hero-bottom">
-      <p class="hero-desc">Full Stack Developer &amp; Video Editor building high-performance web apps and cinematic content that helps brands grow and creators get noticed.</p>
-      <div class="hero-ctas">
-        <a href="#projects" class="cta-main">View Work <span class="arr">&#8594;</span></a>
-        <a href="resume.pdf" download class="cta-sec">Download Resume &darr;</a>
-      </div>
+  <!-- =====================================================================
+       LEFT FIXED SOCIAL RAIL (36px Circular Sumi-Ink Icons)
+       ===================================================================== -->
+  <aside class="social-rail" aria-label="Quick social and resume links">
+    <a
+      href="https://github.com/Ayush29th"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rail-btn"
+      title="GitHub (@Ayush29th)"
+      aria-label="GitHub profile @Ayush29th"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+      </svg>
+    </a>
+
+    <a
+      href="https://www.instagram.com/ayush_29th/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rail-btn"
+      title="Instagram (@ayush_29th)"
+      aria-label="Instagram profile @ayush_29th"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    </a>
+
+    <a
+      href="https://www.linkedin.com/in/ayush-pratap-singh-0483872b7/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rail-btn"
+      title="LinkedIn (ayush-pratap-singh)"
+      aria-label="LinkedIn profile ayush-pratap-singh"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+      </svg>
+    </a>
+
+    <a
+      href="resume.pdf"
+      download="Ayush_Pratap_Singh_Resume.pdf"
+      class="rail-btn rail-btn-accent"
+      title="Download Resume PDF"
+      aria-label="Download Resume PDF"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M5 20h14" />
+      </svg>
+    </a>
+  </aside>
+
+  <!-- Vertical Ink Scroll Progress (Right Viewport Edge) -->
+  <div class="ink-scroll-rail" aria-hidden="true">
+    <span class="ink-scroll-cap">進</span>
+    <div class="ink-scroll-track">
+      <div class="ink-scroll-fill" id="ink-scroll-fill"></div>
     </div>
+    <span class="ink-scroll-pct" id="ink-scroll-pct">00%</span>
   </div>
-</section>
 
-<!-- ── MARQUEE ── -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span>Full Stack Dev</span><span class="dot">&#9670;</span>
-    <span>Video Editing</span><span class="dot">&#9670;</span>
-    <span>React</span><span class="dot">&#9670;</span>
-    <span>Node.js</span><span class="dot">&#9670;</span>
-    <span>MongoDB</span><span class="dot">&#9670;</span>
-    <span>Motion Graphics</span><span class="dot">&#9670;</span>
-    <span>After Effects</span><span class="dot">&#9670;</span>
-    <span>Personal Branding</span><span class="dot">&#9670;</span>
-    <span>Tailwind CSS</span><span class="dot">&#9670;</span>
-    <span>Cinematic Edits</span><span class="dot">&#9670;</span>
-    <span>Full Stack Dev</span><span class="dot">&#9670;</span>
-    <span>Video Editing</span><span class="dot">&#9670;</span>
-    <span>React</span><span class="dot">&#9670;</span>
-    <span>Node.js</span><span class="dot">&#9670;</span>
-    <span>MongoDB</span><span class="dot">&#9670;</span>
-    <span>Motion Graphics</span><span class="dot">&#9670;</span>
-    <span>After Effects</span><span class="dot">&#9670;</span>
-    <span>Personal Branding</span><span class="dot">&#9670;</span>
-    <span>Tailwind CSS</span><span class="dot">&#9670;</span>
-    <span>Cinematic Edits</span><span class="dot">&#9670;</span>
-  </div>
-</div>
+  <!-- =====================================================================
+       01. MINIMALIST TOP NAVIGATION + DAY SUN / NIGHT RONIN TOGGLE
+       ===================================================================== -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#home" class="nav-item is-active" data-nav="home">HOME</a>
+      <a href="#skills" class="nav-item" data-nav="skills">SKILLS</a>
+      <a href="#projects" class="nav-item" data-nav="projects">PROJECTS</a>
+      <a href="#edits" class="nav-item" data-nav="edits">EDITS</a>
+      <a href="#contact" class="nav-item" data-nav="contact">CONTACT</a>
+    </nav>
 
-<!-- ── ABOUT ── -->
-<section id="about">
-  <div class="about-grid">
-    <div class="about-left reveal">
-      <div class="sec-label">01 / About Me</div>
-      <h2>The mind<br>behind the<br><em>work</em></h2>
-      <p class="bio">Passionate CS student at Chandigarh University building modern web apps and cinematic content at the intersection of engineering and storytelling.</p>
-      <p class="bio">I write clean code, craft visuals that move, and bring a designer's eye to everything I build. Freelance video editor for creators and brands, full-stack developer with growing expertise in AI and cloud.</p>
-    </div>
-    <div class="about-right reveal reveal-d1">
-      <div class="info-row"><span class="info-key">Location</span><span class="info-val">Kanpur, India</span></div>
-      <div class="info-row"><span class="info-key">Education</span><span class="info-val">B.Tech CSE, Chandigarh University</span></div>
-      <div class="info-row"><span class="info-key">Focus</span><span class="info-val">Full Stack &middot; Video &middot; AI</span></div>
-      <div class="info-row"><span class="info-key">Languages</span><span class="info-val">Hindi &middot; English &middot; German</span></div>
-      <div class="info-row"><span class="info-key">Status</span><span class="info-val" style="color:var(--gold);">Open to work &#10022;</span></div>
-      <div class="stats-row">
-        <div class="stat-box"><div class="num">2+</div><div class="lbl">Years</div></div>
-        <div class="stat-box"><div class="num">15+</div><div class="lbl">Projects</div></div>
-        <div class="stat-box"><div class="num">3</div><div class="lbl">Languages</div></div>
-      </div>
-    </div>
-  </div>
-</section>
+    <div class="top-right-controls">
+      <button
+        type="button"
+        class="ronin-toggle"
+        id="ronin-mode-toggle"
+        aria-pressed="false"
+        aria-label="Toggle Day Sun and Night Ronin theme"
+      >
+        <span class="ronin-dot" aria-hidden="true"></span>
+        <span class="ronin-label" id="ronin-label">DAY SUN</span>
+      </button>
 
-<!-- ── SKILLS ── -->
-<section id="skills">
-  <div class="skills-header reveal">
-    <h2>Skills &amp;<br><em>Expertise</em></h2>
-    <p>A blend of modern development, cinematic storytelling, and design thinking to build impactful digital experiences.</p>
-  </div>
-  <div class="skills-bento reveal reveal-d1">
-    <div class="sk wide">
-      <span class="sk-icon gold"><i class="fa-solid fa-code"></i></span>
-      <h3>Frontend Development</h3>
-      <p>Responsive, pixel-perfect interfaces with modern web tech and sharp UX instincts.</p>
-      <div class="sk-pills">
-        <span class="pill">HTML</span><span class="pill">CSS</span>
-        <span class="pill">JavaScript</span><span class="pill">Tailwind CSS</span><span class="pill">React</span>
-      </div>
-      <div class="sk-bg">FE</div>
+      <button
+        type="button"
+        class="nav-burger"
+        id="nav-burger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <div class="sk">
-      <span class="sk-icon teal"><i class="fa-solid fa-server"></i></span>
-      <h3>Backend</h3>
-      <p>Scalable APIs and server-side architecture for real apps.</p>
-      <div class="sk-pills">
-        <span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">REST</span>
-      </div>
-      <div class="sk-bg">BE</div>
-    </div>
-    <div class="sk">
-      <span class="sk-icon mid"><i class="fa-solid fa-database"></i></span>
-      <h3>Database</h3>
-      <p>Data modeling for real-world applications.</p>
-      <div class="sk-pills">
-        <span class="pill">MongoDB</span><span class="pill">MySQL</span>
-      </div>
-      <div class="sk-bg">DB</div>
-    </div>
-    <div class="sk">
-      <span class="sk-icon gold"><i class="fa-brands fa-python"></i></span>
-      <h3>Languages</h3>
-      <p>Clean, efficient code across paradigms.</p>
-      <div class="sk-pills">
-        <span class="pill">JavaScript</span><span class="pill">Python</span><span class="pill">C++</span>
-      </div>
-    </div>
-    <div class="sk wide">
-      <span class="sk-icon teal"><i class="fa-solid fa-film"></i></span>
-      <h3>Video Editing &amp; Motion</h3>
-      <p>Cinematic storytelling, motion graphics, and brand-driven content for YouTube, Instagram, and ads.</p>
-      <div class="sk-pills">
-        <span class="pill">Premiere Pro</span><span class="pill">After Effects</span>
-        <span class="pill">Motion Graphics</span><span class="pill">Reels</span><span class="pill">Color Grading</span>
-      </div>
-      <div class="sk-bg">VE</div>
-    </div>
-    <div class="sk">
-      <span class="sk-icon mid"><i class="fa-brands fa-github"></i></span>
-      <h3>Dev Tools</h3>
-      <p>Version control and deployment workflows.</p>
-      <div class="sk-pills">
-        <span class="pill">Git</span><span class="pill">GitHub</span>
-        <span class="pill">Netlify</span><span class="pill">VS Code</span>
-      </div>
-    </div>
-  </div>
-</section>
+  </header>
 
-<!-- ── PROJECTS ── -->
-<section id="projects">
-  <div class="proj-header reveal">
-    <h2>Selected<br><em>Works</em></h2>
-    <a href="https://github.com/Ayush29th" target="_blank">All projects <i class="fa-solid fa-arrow-up-right"></i></a>
+  <!-- Mobile Slide Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <a href="#home" class="mob-link" data-nav="home">HOME</a>
+    <a href="#skills" class="mob-link" data-nav="skills">SKILLS</a>
+    <a href="#projects" class="mob-link" data-nav="projects">PROJECTS</a>
+    <a href="#edits" class="mob-link" data-nav="edits">EDITS</a>
+    <a href="#contact" class="mob-link" data-nav="contact">CONTACT</a>
+    <a href="resume.pdf" download="Ayush_Pratap_Singh_Resume.pdf" class="mob-link mob-resume">DOWNLOAD RESUME &darr;</a>
   </div>
-  <div class="proj-grid reveal reveal-d1">
 
-    <a href="https://ayush-pratap.netlify.app" target="_blank" class="pcard">
-      <div class="pcard-img">
-        <div class="pcard-num">01</div>
-        <div class="pcard-overlay"></div>
+  <!-- =====================================================================
+       02. HERO SECTION (100vh UKIYO-E LAYERED SCENE)
+       ===================================================================== -->
+  <section class="hero-section" id="home" aria-labelledby="hero-greeting">
+    <!-- Top Left & Top Right Sakura / Plum Ink Branches -->
+    <svg class="hero-branch branch-left" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+      <path
+        d="M-12 22 C45 36, 98 62, 165 56 C210 52, 255 78, 312 118 M92 58 C126 92, 148 134, 186 168 M185 59 C212 36, 250 26, 294 28 M238 80 C258 112, 272 138, 304 156 M55 40 C66 84, 52 122, 24 156"
+        stroke="var(--svg-ink)"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+      <path
+        d="M165 56 C198 68, 224 92, 250 105 M294 28 C326 24, 355 34, 382 48 M186 168 C210 182, 232 184, 252 178"
+        stroke="var(--svg-ink)"
+        stroke-width="2.8"
+        stroke-linecap="round"
+      />
+      <g fill="var(--crimson-sun)">
+        <circle cx="132" cy="48" r="5" />
+        <circle cx="242" cy="36" r="4.5" />
+        <circle cx="294" cy="28" r="6" />
+        <circle cx="312" cy="118" r="5" />
+        <circle cx="186" cy="168" r="4.5" />
+        <circle cx="64" cy="96" r="4" />
+        <circle cx="354" cy="38" r="4" />
+      </g>
+      <g fill="var(--svg-ink)">
+        <circle cx="164" cy="56" r="3.5" />
+        <circle cx="212" cy="86" r="3" />
+        <circle cx="152" cy="126" r="3.5" />
+        <circle cx="272" cy="134" r="3" />
+        <circle cx="24" cy="156" r="4" />
+      </g>
+    </svg>
+
+    <svg class="hero-branch branch-right" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+      <path
+        d="M432 24 C372 42, 318 68, 250 60 C205 54, 158 84, 102 126 M324 62 C290 98, 266 142, 224 176 M236 62 C204 38, 165 28, 118 32 M176 86 C152 118, 134 146, 100 166 M368 44 C354 90, 366 130, 396 164"
+        stroke="var(--svg-ink)"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+      <path
+        d="M250 60 C216 74, 190 98, 160 110 M118 32 C86 28, 56 38, 30 54 M224 176 C200 190, 176 190, 156 184"
+        stroke="var(--svg-ink)"
+        stroke-width="2.8"
+        stroke-linecap="round"
+      />
+      <g fill="var(--crimson-sun)">
+        <circle cx="288" cy="52" r="5" />
+        <circle cx="174" cy="36" r="4.5" />
+        <circle cx="118" cy="32" r="6" />
+        <circle cx="102" cy="126" r="5" />
+        <circle cx="224" cy="176" r="4.5" />
+        <circle cx="354" cy="102" r="4" />
+        <circle cx="58" cy="44" r="4" />
+      </g>
+      <g fill="var(--svg-ink)">
+        <circle cx="250" cy="60" r="3.5" />
+        <circle cx="204" cy="92" r="3" />
+        <circle cx="264" cy="132" r="3.5" />
+        <circle cx="136" cy="140" r="3" />
+        <circle cx="396" cy="164" r="4" />
+      </g>
+    </svg>
+
+    <!-- Vertical Japanese Watermark Stamp -->
+    <div class="hero-jp-stamp" aria-hidden="true">開発者 &bull; 映像編集</div>
+
+    <!-- Interactive Crimson Hanko Seal Stamp (Hero) -->
+    <div class="hanko-seal-group">
+      <button
+        type="button"
+        class="hanko-seal hanko-trigger"
+        id="hero-hanko-btn"
+        title="Click to stamp Hanko seal"
+        aria-label="Stamp VERIFIED // AYUSH Hanko seal"
+      >
+        印
+      </button>
+      <span class="hanko-imprint" id="hero-hanko-imprint" aria-live="polite" hidden>
+        VERIFIED // AYUSH
+      </span>
+    </div>
+
+    <!-- 2.5D Layer 1: Rising Crimson Sun / Night Blood-Moon -->
+    <div class="parallax-layer layer-sun" data-mouse="0.02" data-scroll="0.22" aria-hidden="true">
+      <svg class="crimson-sun-svg" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="176" fill="var(--crimson-sun)" />
+      </svg>
+    </div>
+
+    <!-- Hero Typography & Wooden Plaque CTA -->
+    <div class="hero-content">
+      <div class="hero-kicker">DEV &bull; FILM &bull; UKIYO-E ARCHIVE</div>
+      <h1 class="hero-greeting" id="hero-greeting">HELLO SAMURAI</h1>
+      <p class="hero-subtitle">I AM AYUSH PRATAP SINGH</p>
+      <p class="hero-tagline">Full-Stack Developer &amp; Cinematic Video Editor</p>
+
+      <div class="hero-cta-row">
+        <a href="resume.pdf" download="Ayush_Pratap_Singh_Resume.pdf" class="plaque-btn katana-target">
+          <span class="plaque-rivet" aria-hidden="true"></span>
+          <span>[ DOWNLOAD RESUME &darr; ]</span>
+          <span class="plaque-rivet" aria-hidden="true"></span>
+        </a>
+        <a href="#projects" class="ink-outline-btn katana-target">EXPLORE WORKS &rarr;</a>
       </div>
-      <div class="pcard-info">
-        <div class="pcard-top">
-          <h3>Portfolio Website</h3>
-          <div class="pcard-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+    </div>
+
+    <!-- 2.5D Layer 2: Crimson Torii Gate -->
+    <div class="parallax-layer layer-torii" data-mouse="0.04" data-scroll="0.13" aria-hidden="true">
+      <svg class="samurai-scene-svg" viewBox="0 0 420 340" fill="none" aria-hidden="true">
+        <g class="torii-silhouette" fill="var(--crimson-sun)">
+          <path d="M52 212 Q145 224 238 212 L244 221 Q145 232 46 221 Z" />
+          <rect x="64" y="224" width="162" height="7" />
+          <rect x="74" y="248" width="142" height="8" />
+          <rect x="140" y="230" width="10" height="20" />
+          <path d="M88 230 L98 230 L95 340 L83 340 Z" />
+          <path d="M192 230 L202 230 L207 340 L195 340 Z" />
+          <rect x="80" y="328" width="18" height="12" fill="var(--svg-ink)" />
+          <rect x="192" y="328" width="18" height="12" fill="var(--svg-ink)" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- 2.5D Layer 3: Sumi-Ink Samurai Silhouette -->
+    <div class="parallax-layer layer-samurai" data-mouse="0.065" data-scroll="0.06" aria-hidden="true">
+      <svg class="samurai-scene-svg" viewBox="0 0 420 340" fill="none" aria-hidden="true">
+        <g class="samurai-figure" fill="var(--svg-ink)">
+          <path d="M235 122 L122 24 L116 28 L228 130 Z" />
+          <rect x="228" y="121" width="14" height="4" transform="rotate(-42 235 123)" />
+          <path d="M239 128 L256 144 L250 150 L233 134 Z" />
+          <path d="M262 72 C267 64, 276 64, 280 71 C286 73, 289 81, 288 89 C288 97, 284 104, 278 108 L266 108 C259 103, 256 95, 257 86 C257 79, 259 75, 262 72 Z" />
+          <path d="M261 73 L249 69 L253 76 Z" />
+          <path d="M264 106 L282 106 L288 122 L314 134 C319 142, 321 156, 318 176 L310 218 L244 218 L236 168 L232 142 L252 122 Z" />
+          <path d="M254 128 L236 144 L247 154 L265 142 Z" />
+          <path d="M244 196 L354 228 L352 235 L240 205 Z" />
+          <path d="M244 214 L310 214 L328 338 L286 338 L277 268 L268 338 L224 338 Z" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- 2.5D Layer 4: Foreground Jagged Cliffs with Contour Lines -->
+    <div class="parallax-layer layer-cliffs" data-mouse="0.095" data-scroll="-0.04" aria-hidden="true">
+      <svg class="cliff-svg cliff-left" viewBox="0 0 460 220" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 220 L0 64 L44 92 L88 54 L132 104 L182 88 L228 138 L278 132 L334 176 L410 192 L456 220 Z"
+          fill="var(--ink-navy)"
+        />
+        <path
+          d="M2 66 L44 92 L88 54 L132 104 L182 88 L228 138 L278 132 L334 176 L410 192 M44 92 L32 160 L66 218 M88 54 L104 148 L92 218 M182 88 L174 168 L194 218 M278 132 L266 190"
+          fill="none"
+          stroke="var(--svg-contour)"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <svg class="cliff-svg cliff-right" viewBox="0 0 460 220" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M460 220 L460 58 L414 86 L368 48 L322 102 L270 84 L220 136 L168 128 L112 174 L44 194 L0 220 Z"
+          fill="var(--ink-navy)"
+        />
+        <path
+          d="M458 60 L414 86 L368 48 L322 102 L270 84 L220 136 L168 128 L112 174 L44 194 M414 86 L426 158 L392 218 M368 48 L352 146 L364 218 M270 84 L278 166 L258 218 M168 128 L182 188"
+          fill="none"
+          stroke="var(--svg-contour)"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===================================================================
+         03. ABOUT / JAPANESE SCROLL (01 // 自己紹介)
+         =================================================================== -->
+    <section class="section-wrap" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-kicker">01 // 自己紹介</div>
+          <h2 class="section-title" id="about-heading">THE SCROLL OF CRAFT</h2>
+          <span class="jp-vertical-badge" aria-hidden="true">自己紹介</span>
+        </header>
+
+        <article class="japanese-scroll">
+          <div class="scroll-rod scroll-rod-top" aria-hidden="true"></div>
+
+          <span class="scroll-corner sc-tl" aria-hidden="true"></span>
+          <span class="scroll-corner sc-tr" aria-hidden="true"></span>
+          <span class="scroll-corner sc-bl" aria-hidden="true"></span>
+          <span class="scroll-corner sc-br" aria-hidden="true"></span>
+
+          <div class="scroll-body">
+            <div class="scroll-copy">
+              <p class="scroll-lead">
+                Computer Science undergrad at <strong>Chandigarh University (B.Tech CSE)</strong> building scalable full-stack web apps, AI workflows, and cinematic edits at the intersection of engineering and storytelling.
+              </p>
+              <p class="scroll-sub">
+                From clean REST architectures and interactive frontends to high-retention visual rhythms for creators and brands, every project balances structural discipline with expressive visual craft.
+              </p>
+            </div>
+
+            <div class="hanko-metrics" role="list" aria-label="Experience highlights">
+              <div class="hanko-metric-card" role="listitem">
+                <span class="hanko-circle" aria-hidden="true">歴</span>
+                <div class="hanko-metric-val">2+ YEARS EXP</div>
+                <div class="hanko-metric-sub">Full-Stack &amp; Post-Production</div>
+              </div>
+              <div class="hanko-metric-card" role="listitem">
+                <span class="hanko-circle" aria-hidden="true">作</span>
+                <div class="hanko-metric-val">15+ PROJECTS</div>
+                <div class="hanko-metric-sub">Web Platforms &amp; Brand Films</div>
+              </div>
+              <div class="hanko-metric-card" role="listitem">
+                <span class="hanko-circle" aria-hidden="true">語</span>
+                <div class="hanko-metric-val">3 LANGUAGES</div>
+                <div class="hanko-metric-sub">HINDI &middot; ENGLISH &middot; GERMAN</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scroll-rod scroll-rod-bottom" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04. SKILLS & DOJO ARSENAL (02 // 技能)
+         =================================================================== -->
+    <section class="section-wrap" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-kicker">02 // 技能</div>
+          <h2 class="section-title" id="skills-heading">SKILLS &amp; DOJO ARSENAL</h2>
+          <span class="jp-vertical-badge" aria-hidden="true">技能</span>
+        </header>
+
+        <div class="dojo-grid">
+          <article class="dojo-card">
+            <span class="card-crimson-corner" aria-hidden="true"></span>
+            <span class="card-jp-watermark" aria-hidden="true">前</span>
+            <div class="dojo-index">01 / FRONTEND</div>
+            <h3 class="dojo-title">Interface Architecture</h3>
+            <ul class="dojo-tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Tailwind CSS</li>
+              <li>React</li>
+            </ul>
+          </article>
+
+          <article class="dojo-card">
+            <span class="card-crimson-corner" aria-hidden="true"></span>
+            <span class="card-jp-watermark" aria-hidden="true">後</span>
+            <div class="dojo-index">02 / BACKEND</div>
+            <h3 class="dojo-title">Server &amp; API Systems</h3>
+            <ul class="dojo-tags">
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>REST APIs</li>
+            </ul>
+          </article>
+
+          <article class="dojo-card">
+            <span class="card-crimson-corner" aria-hidden="true"></span>
+            <span class="card-jp-watermark" aria-hidden="true">庫</span>
+            <div class="dojo-index">03 / DATABASE</div>
+            <h3 class="dojo-title">Persistent Storage</h3>
+            <ul class="dojo-tags">
+              <li>MongoDB</li>
+              <li>MySQL</li>
+            </ul>
+          </article>
+
+          <article class="dojo-card">
+            <span class="card-crimson-corner" aria-hidden="true"></span>
+            <span class="card-jp-watermark" aria-hidden="true">言</span>
+            <div class="dojo-index">04 / LANGUAGES</div>
+            <h3 class="dojo-title">Core Programming</h3>
+            <ul class="dojo-tags">
+              <li>JavaScript</li>
+              <li>Python</li>
+              <li>C++</li>
+            </ul>
+          </article>
+
+          <article class="dojo-card">
+            <span class="card-crimson-corner" aria-hidden="true"></span>
+            <span class="card-jp-watermark" aria-hidden="true">映</span>
+            <div class="dojo-index">05 / VIDEO &amp; MOTION</div>
+            <h3 class="dojo-title">Cinematic Post-Production</h3>
+            <ul class="dojo-tags">
+              <li>Premiere Pro</li>
+              <li>After Effects</li>
+              <li>Motion Graphics</li>
+              <li>Reels</li>
+              <li>Color Grading</li>
+            </ul>
+          </article>
+
+          <article class="dojo-card">
+            <span class="card-crimson-corner" aria-hidden="true"></span>
+            <span class="card-jp-watermark" aria-hidden="true">具</span>
+            <div class="dojo-index">06 / DEV TOOLS</div>
+            <h3 class="dojo-title">Deployment &amp; Workflow</h3>
+            <ul class="dojo-tags">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Netlify</li>
+              <li>VS Code</li>
+            </ul>
+          </article>
         </div>
-        <p>Premium personal portfolio with cinematic animations, custom cursor, and scroll interactions. Live on Netlify.</p>
-        <div class="pcard-tags">
-          <span class="ptag">HTML</span><span class="ptag">CSS</span>
-          <span class="ptag">JavaScript</span><span class="ptag">Netlify</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DUAL-DISCIPLINE WORK FILTER & LIVE GITHUB TELEMETRY STRIP
+         =================================================================== -->
+    <div class="discipline-strip" id="work-filter-bar">
+      <div class="container discipline-inner">
+        <div class="discipline-label">FILTER WORK // 選別</div>
+        <div class="discipline-controls" role="group" aria-label="Filter work by discipline">
+          <button type="button" class="disc-btn is-active" data-filter="all" aria-pressed="true">[ ALL ]</button>
+          <button type="button" class="disc-btn" data-filter="code" aria-pressed="false">[ CODE // 開発 ]</button>
+          <button type="button" class="disc-btn" data-filter="edits" aria-pressed="false">[ EDITS // 映像 ]</button>
         </div>
       </div>
-    </a>
+    </div>
 
-    <a href="https://github.com/Ayush29th" target="_blank" class="pcard">
-      <div class="pcard-img">
-        <div class="pcard-num">02</div>
-        <div class="pcard-overlay"></div>
-      </div>
-      <div class="pcard-info">
-        <div class="pcard-top">
-          <h3>Full Stack Web App</h3>
-          <div class="pcard-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+    <!-- ===================================================================
+         05. SELECTED WORKS / CHRONICLES (03 // 作品)
+         =================================================================== -->
+    <section class="section-wrap" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-kicker">03 // 作品</div>
+          <h2 class="section-title" id="projects-heading">SELECTED CHRONICLES</h2>
+          <span class="jp-vertical-badge" aria-hidden="true">作品</span>
+        </header>
+
+        <!-- Live GitHub Activity Telemetry Strip (@Ayush29th) -->
+        <aside class="github-telemetry-strip" aria-label="Latest GitHub commits and public activity">
+          <div class="gh-strip-head">
+            <span class="gh-strip-title">LATEST COMMITS // 開発ログ</span>
+            <a
+              href="https://github.com/Ayush29th"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gh-strip-user"
+            >
+              @AYUSH29TH &nearr;
+            </a>
+          </div>
+          <ul class="gh-feed-list" id="github-feed-list">
+            <li class="gh-feed-item">
+              <span class="gh-badge">[SYNC]</span>
+              <span class="gh-repo">Querying public repository events...</span>
+              <span class="gh-time">LIVE</span>
+            </li>
+          </ul>
+        </aside>
+
+        <div class="woodblock-grid">
+          <article class="woodblock-plate" data-discipline="code">
+            <div class="plate-header">
+              <span class="plate-num">01 // PORTFOLIO WEBSITE</span>
+              <span class="plate-seal" aria-hidden="true">壱</span>
+            </div>
+            <p class="plate-desc">
+              Interactive personal portfolio with custom animations, layered SVG compositions, and responsive architecture deployed on Netlify.
+            </p>
+            <div class="plate-footer">
+              <ul class="plate-stack">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JS</li>
+                <li>Netlify</li>
+              </ul>
+              <div class="plate-links">
+                <a href="https://ayush-pratap.netlify.app" target="_blank" rel="noopener noreferrer" class="plate-link">Live &nearr;</a>
+                <a href="https://github.com/Ayush29th" target="_blank" rel="noopener noreferrer" class="plate-link">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="woodblock-plate" data-discipline="code">
+            <div class="plate-header">
+              <span class="plate-num">02 // FULL STACK WEB APP</span>
+              <span class="plate-seal" aria-hidden="true">弐</span>
+            </div>
+            <p class="plate-desc">
+              Scalable REST APIs, user authentication, and modern frontend built with modular Node.js services and persistent MongoDB storage.
+            </p>
+            <div class="plate-footer">
+              <ul class="plate-stack">
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>MongoDB</li>
+                <li>Tailwind</li>
+              </ul>
+              <div class="plate-links">
+                <a href="https://github.com/Ayush29th" target="_blank" rel="noopener noreferrer" class="plate-link">Repository &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="woodblock-plate" data-discipline="edits">
+            <div class="plate-header">
+              <span class="plate-num">03 // BRAND VIDEO CAMPAIGNS</span>
+              <span class="plate-seal" aria-hidden="true">参</span>
+            </div>
+            <p class="plate-desc">
+              High-retention Instagram reels, YouTube edits, and commercial promos crafted with kinetic typography, pacing, and custom color grading.
+            </p>
+            <div class="plate-footer">
+              <ul class="plate-stack">
+                <li>Premiere Pro</li>
+                <li>After Effects</li>
+              </ul>
+              <div class="plate-links">
+                <a href="#edits" class="plate-link">Watch Edits &darr;</a>
+                <a href="https://www.instagram.com/ayush_29th/" target="_blank" rel="noopener noreferrer" class="plate-link">Instagram &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="woodblock-plate" data-discipline="code">
+            <div class="plate-header">
+              <span class="plate-num">04 // WEB DEV UTILITIES</span>
+              <span class="plate-seal" aria-hidden="true">肆</span>
+            </div>
+            <p class="plate-desc">
+              Modular browser utilities built with clean vanilla JS patterns, lightweight state management, and zero external runtime bloat.
+            </p>
+            <div class="plate-footer">
+              <ul class="plate-stack">
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+              </ul>
+              <div class="plate-links">
+                <a href="https://github.com/Ayush29th" target="_blank" rel="noopener noreferrer" class="plate-link">Explore Code &nearr;</a>
+              </div>
+            </div>
+          </article>
         </div>
-        <p>REST APIs, authentication, and Tailwind CSS front-end powered by Node.js, Express, and MongoDB.</p>
-        <div class="pcard-tags">
-          <span class="ptag">Node.js</span><span class="ptag">Express</span><span class="ptag">MongoDB</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         06. CINEMATIC EDITS (04 // 映像)
+         =================================================================== -->
+    <section class="section-wrap" id="edits" aria-labelledby="edits-heading">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-kicker">04 // 映像</div>
+          <h2 class="section-title" id="edits-heading">CINEMATIC EDITS</h2>
+          <span class="jp-vertical-badge" aria-hidden="true">映像</span>
+        </header>
+
+        <div class="torii-video-grid">
+          <article
+            class="torii-reel-card"
+            tabindex="0"
+            role="button"
+            aria-label="Open REEL 01 Instagram Motion in Cinema Lightbox"
+            data-reel-title="REEL 01 // INSTAGRAM MOTION"
+            data-reel-sub="9:16 Vertical Kinetic Cut"
+            data-reel-src="videos/video1.mp4"
+            data-reel-tags="Premiere Pro,After Effects,Motion Graphics,Color Grading"
+          >
+            <div class="torii-top-bar" aria-hidden="true">
+              <span class="torii-lintel"></span>
+              <span class="torii-beam"></span>
+            </div>
+            <div class="reel-meta-bar">
+              <span class="reel-title">REEL 01</span>
+              <span class="reel-sub">Instagram Motion</span>
+            </div>
+            <div class="reel-frame">
+              <video
+                class="reel-video"
+                src="videos/video1.mp4"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="reel-fallback" aria-hidden="true">
+                <span>REEL 01 // READY</span>
+                <small>videos/video1.mp4</small>
+              </div>
+              <div class="reel-overlay">CLICK TO WATCH // LIGHTBOX</div>
+            </div>
+          </article>
+
+          <article
+            class="torii-reel-card"
+            tabindex="0"
+            role="button"
+            aria-label="Open REEL 02 YouTube Cinematic in Cinema Lightbox"
+            data-reel-title="REEL 02 // YOUTUBE CINEMATIC"
+            data-reel-sub="16:9 Widescreen Narrative Cut"
+            data-reel-src="videos/video2.mp4"
+            data-reel-tags="Premiere Pro,Color Grading,Sound Design,Pacing"
+          >
+            <div class="torii-top-bar" aria-hidden="true">
+              <span class="torii-lintel"></span>
+              <span class="torii-beam"></span>
+            </div>
+            <div class="reel-meta-bar">
+              <span class="reel-title">REEL 02</span>
+              <span class="reel-sub">YouTube Cinematic</span>
+            </div>
+            <div class="reel-frame">
+              <video
+                class="reel-video"
+                src="videos/video2.mp4"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="reel-fallback" aria-hidden="true">
+                <span>REEL 02 // READY</span>
+                <small>videos/video2.mp4</small>
+              </div>
+              <div class="reel-overlay">CLICK TO WATCH // LIGHTBOX</div>
+            </div>
+          </article>
+
+          <article
+            class="torii-reel-card"
+            tabindex="0"
+            role="button"
+            aria-label="Open REEL 03 Brand Promo in Cinema Lightbox"
+            data-reel-title="REEL 03 // BRAND PROMO"
+            data-reel-sub="Commercial Launch Edit"
+            data-reel-src="videos/video3.mp4"
+            data-reel-tags="Premiere Pro,After Effects,Color Grading,Brand Hook"
+          >
+            <div class="torii-top-bar" aria-hidden="true">
+              <span class="torii-lintel"></span>
+              <span class="torii-beam"></span>
+            </div>
+            <div class="reel-meta-bar">
+              <span class="reel-title">REEL 03</span>
+              <span class="reel-sub">Brand Promo</span>
+            </div>
+            <div class="reel-frame">
+              <video
+                class="reel-video"
+                src="videos/video3.mp4"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="reel-fallback" aria-hidden="true">
+                <span>REEL 03 // BRAND PROMO</span>
+                <small>Add videos/video3.mp4</small>
+              </div>
+              <div class="reel-overlay">CLICK TO WATCH // LIGHTBOX</div>
+            </div>
+          </article>
         </div>
       </div>
-    </a>
+    </section>
 
-    <a href="#video" class="pcard">
-      <div class="pcard-img">
-        <video src="video1.mp4" muted loop playsinline preload="metadata"></video>
-        <div class="pcard-num">03</div>
-        <div class="pcard-overlay"></div>
-      </div>
-      <div class="pcard-info">
-        <div class="pcard-top">
-          <h3>Brand Video Campaigns</h3>
-          <div class="pcard-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+    <!-- ===================================================================
+         07. SERVICES & CONTACT (05 // 連絡)
+         =================================================================== -->
+    <section class="section-wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-kicker">05 // 連絡</div>
+          <h2 class="section-title" id="contact-heading">SERVICES &amp; CONTACT</h2>
+          <span class="jp-vertical-badge" aria-hidden="true">連絡</span>
+        </header>
+
+        <div class="services-strip">
+          <article class="service-plaque">
+            <div class="service-num">01 / CRAFT</div>
+            <h3 class="service-name">Video Editing</h3>
+            <p class="service-copy">
+              High-retention reels, YouTube narratives, commercial promos, and motion graphics delivered with cinematic polish.
+            </p>
+          </article>
+
+          <article class="service-plaque">
+            <div class="service-num">02 / BUILD</div>
+            <h3 class="service-name">Web Development</h3>
+            <p class="service-copy">
+              Full-stack web applications, REST APIs, and responsive interfaces engineered with clean modern code.
+            </p>
+          </article>
+
+          <article class="service-plaque">
+            <div class="service-num">03 / IDENTITY</div>
+            <h3 class="service-name">Personal Branding</h3>
+            <p class="service-copy">
+              Cohesive digital presence uniting custom web platforms, visual storytelling, and creator-first strategy.
+            </p>
+          </article>
         </div>
-        <p>Instagram reels, YouTube edits and ads for creators and small businesses.</p>
-        <div class="pcard-tags">
-          <span class="ptag">Premiere Pro</span><span class="ptag">After Effects</span>
+
+        <div class="contact-grid">
+          <button
+            type="button"
+            class="contact-card contact-copy-btn"
+            id="copy-email-btn"
+            data-email="ayush.pratap.sde@gmail.com"
+            aria-label="Copy email address ayush.pratap.sde@gmail.com"
+          >
+            <span class="contact-label">EMAIL &bull; CLICK TO COPY</span>
+            <span class="contact-val">ayush.pratap.sde@gmail.com</span>
+          </button>
+
+          <a
+            href="https://github.com/Ayush29th"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <span class="contact-label">GITHUB &nearr;</span>
+            <span class="contact-val">@Ayush29th</span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/ayush-pratap-singh-0483872b7/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <span class="contact-label">LINKEDIN &nearr;</span>
+            <span class="contact-val">ayush-pratap-singh</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/ayush_29th/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <span class="contact-label">INSTAGRAM &nearr;</span>
+            <span class="contact-val">@ayush_29th</span>
+          </a>
+
+          <a
+            href="resume.pdf"
+            download="Ayush_Pratap_Singh_Resume.pdf"
+            class="contact-card contact-resume"
+          >
+            <span class="contact-label">RESUME PDF &darr;</span>
+            <span class="contact-val">Download Curriculum Vitae</span>
+          </a>
         </div>
       </div>
-    </a>
+    </section>
+  </main>
 
-    <a href="https://github.com/Ayush29th" target="_blank" class="pcard">
-      <div class="pcard-img">
-        <div class="pcard-num">04</div>
-        <div class="pcard-overlay"></div>
+  <!-- Footer with Custom Carved SVG APS Hanko Seal -->
+  <footer class="ukiyo-footer">
+    <div class="container footer-inner">
+      <span>AYUSH PRATAP SINGH &mdash; PORTFOLIO</span>
+      <div class="footer-hanko-wrap">
+        <span class="footer-imprint" id="footer-hanko-imprint" aria-live="polite" hidden>
+          VERIFIED // AYUSH
+        </span>
+
+        <!-- Carved Red-Ink Geometric APS Monogram Seal -->
+        <button
+          type="button"
+          class="aps-hanko-svg-btn hanko-trigger"
+          id="footer-aps-seal-btn"
+          title="APS Geometric Hanko Seal — Click to stamp"
+          aria-label="Stamp APS Hanko seal"
+        >
+          <svg viewBox="0 0 48 48" width="38" height="38" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" stroke="#D9383A" stroke-width="3" />
+            <rect x="6" y="6" width="36" height="36" stroke="#D9383A" stroke-width="1" stroke-dasharray="3 2" />
+            <!-- Geometric Carved APS Monogram -->
+            <path d="M11 33 L16 15 L21 33 M13 27 H19" stroke="#D9383A" stroke-width="2.4" stroke-linecap="square" />
+            <path d="M24 33 V15 H30 C32.5 15 33.5 17 33.5 19.5 C33.5 22 32.5 24 30 24 H24" stroke="#D9383A" stroke-width="2.4" stroke-linecap="square" />
+            <path d="M37 18 C37 16 35.5 15 33.5 15 M37 30 C37 32.5 34.5 33.5 32 33" stroke="#D9383A" stroke-width="2.2" stroke-linecap="square" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="footer-hanko-btn hanko-trigger"
+          id="footer-hanko-btn"
+          title="Click to stamp Hanko seal"
+          aria-label="Stamp VERIFIED // AYUSH Hanko seal"
+        >
+          印
+        </button>
+        <span class="footer-seal">// 2026</span>
       </div>
-      <div class="pcard-info">
-        <div class="pcard-top">
-          <h3>Web Dev Tools</h3>
-          <div class="pcard-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+    </div>
+  </footer>
+
+  <!-- Dark-Ink Cinema Lightbox Modal for Video Edits -->
+  <div class="cinema-lightbox" id="cinema-lightbox" hidden>
+    <div
+      class="cinema-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cinema-title"
+    >
+      <div class="cinema-topbar">
+        <div class="cinema-title-wrap">
+          <span class="cinema-title" id="cinema-title">REEL 01 // INSTAGRAM MOTION</span>
+          <span class="cinema-sub" id="cinema-sub">9:16 Vertical Kinetic Cut</span>
         </div>
-        <p>Utility mini-apps and tools built during learning with clean JS patterns.</p>
-        <div class="pcard-tags">
-          <span class="ptag">JavaScript</span><span class="ptag">HTML</span><span class="ptag">CSS</span>
+        <button type="button" class="cinema-close" id="cinema-close" aria-label="Close cinema lightbox">[ESC]</button>
+      </div>
+
+      <div class="cinema-stage" id="cinema-stage">
+        <video
+          id="cinema-video"
+          class="cinema-video"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+        <div class="cinema-fallback" id="cinema-fallback" hidden>
+          <span>SIGNAL STANDBY // ADD MP4 ASSET</span>
+          <small id="cinema-fallback-src">videos/video3.mp4</small>
         </div>
       </div>
-    </a>
 
-  </div>
-</section>
-
-<!-- ── VIDEO EDITS ── -->
-<section id="video">
-  <div class="vid-header reveal">
-    <h2>Cinematic<br><em>Edits</em></h2>
-    <p>Hover to preview. Video editing work for creators, brands, and personal projects.</p>
-  </div>
-  <div class="vid-grid reveal reveal-d1">
-    <div class="vitem">
-      <video src="videos/video1.mp4" muted loop autoplay playsinline preload="auto"></video>
-      <div class="vitem-num">01</div>
-      <div class="vitem-play"><i class="fa-solid fa-play"></i></div>
-      <div class="vitem-label"><span>Reel Edit 01</span><small>Instagram &middot; Motion</small></div>
-    </div>
-    <div class="vitem">
-      <video src="videos/video2.mp4" muted loop autoplay playsinline preload="auto"></video>
-      <div class="vitem-num">02</div>
-      <div class="vitem-play"><i class="fa-solid fa-play"></i></div>
-      <div class="vitem-label"><span>Reel Edit 02</span><small>YouTube &middot; Cinematic</small></div>
-    </div>
-    <div class="vitem">
-      <video src="videos/video3.mp4" muted loop autoplay playsinline preload="auto"></video>
-      <div class="vitem-num">03</div>
-      <div class="vitem-play"><i class="fa-solid fa-play"></i></div>
-      <div class="vitem-label"><span>Reel Edit 03</span><small>Brand &middot; Promotional</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── SERVICES ── -->
-<section id="services">
-  <div class="srv-header reveal">
-    <h2>What I can<br>do for <em>you</em></h2>
-    <p>Helping startups, creators, and brands grow with powerful digital solutions.</p>
-  </div>
-  <div class="srv-list reveal reveal-d1">
-    <div class="srv-row">
-      <div class="srv-num">01</div>
-      <div class="srv-title">Video Editing</div>
-      <div class="srv-desc">Reels, YouTube, ads, motion graphics with cinematic flair and fast delivery.</div>
-      <div class="srv-icon-wrap"><i class="fa-solid fa-arrow-up-right"></i></div>
-    </div>
-    <div class="srv-row">
-      <div class="srv-num">02</div>
-      <div class="srv-title">Web Development</div>
-      <div class="srv-desc">Modern responsive sites and full-stack apps built with clean code and sharp design.</div>
-      <div class="srv-icon-wrap"><i class="fa-solid fa-arrow-up-right"></i></div>
-    </div>
-    <div class="srv-row">
-      <div class="srv-num">03</div>
-      <div class="srv-title">Personal Branding</div>
-      <div class="srv-desc">Helping creators build a compelling digital presence combining content, design, and strategy.</div>
-      <div class="srv-icon-wrap"><i class="fa-solid fa-arrow-up-right"></i></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="contact-l reveal">
-    <div class="sec-label">06 / Contact</div>
-    <h2>Let's build<br>something<br><em>great</em></h2>
-    <p>Open to freelance projects, collaborations, and full-time opportunities. If you have an idea, let's talk.</p>
-    <a href="mailto:ayush.pratap.sde@gmail.com" class="contact-email">ayush.pratap.sde@gmail.com</a>
-  </div>
-  <div class="contact-r reveal reveal-d1">
-    <a href="https://github.com/Ayush29th" target="_blank" class="clink">
-      <div class="clink-left">
-        <div class="clink-icon"><i class="fa-brands fa-github"></i></div>
-        <div><div class="clink-name">GitHub</div><div class="clink-handle">@Ayush29th</div></div>
+      <div class="cinema-breakdown">
+        <span class="cinema-aspect-badge" id="cinema-aspect-badge">AUTO // 16:9 &amp; 9:16</span>
+        <ul class="cinema-tags" id="cinema-tags"></ul>
       </div>
-      <i class="fa-solid fa-arrow-up-right clink-arrow"></i>
-    </a>
-    <a href="https://www.linkedin.com/in/ayush-pratap-singh-0483872b7/" target="_blank" class="clink">
-      <div class="clink-left">
-        <div class="clink-icon"><i class="fa-brands fa-linkedin-in"></i></div>
-        <div><div class="clink-name">LinkedIn</div><div class="clink-handle">ayush-pratap-singh</div></div>
-      </div>
-      <i class="fa-solid fa-arrow-up-right clink-arrow"></i>
-    </a>
-    <a href="https://www.instagram.com/ayush_29th/" target="_blank" class="clink">
-      <div class="clink-left">
-        <div class="clink-icon"><i class="fa-brands fa-instagram"></i></div>
-        <div><div class="clink-name">Instagram</div><div class="clink-handle">@ayush_29th</div></div>
-      </div>
-      <i class="fa-solid fa-arrow-up-right clink-arrow"></i>
-    </a>
-    <a href="https://wa.me/916306495211" target="_blank" class="clink">
-      <div class="clink-left">
-        <div class="clink-icon"><i class="fa-brands fa-whatsapp"></i></div>
-        <div><div class="clink-name">WhatsApp</div><div class="clink-handle">+91 6306 495 211</div></div>
-      </div>
-      <i class="fa-solid fa-arrow-up-right clink-arrow"></i>
-    </a>
-    <a href="resume.pdf" download class="clink">
-      <div class="clink-left">
-        <div class="clink-icon"><i class="fa-solid fa-file-arrow-down"></i></div>
-        <div><div class="clink-name">Resume</div><div class="clink-handle">Download PDF</div></div>
-      </div>
-      <i class="fa-solid fa-arrow-up-right clink-arrow"></i>
-    </a>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
-<footer>
-  <span class="fl">AYUSH PRATAP SINGH</span>
-  <span class="fc">2025 &middot; Kanpur, India</span>
-</footer>
-
-<!-- ── HIRE POPUP ── -->
-<div class="pop-bg" id="popBg">
-  <div class="pop">
-    <button class="pop-x" onclick="closePop()"><i class="fa-solid fa-xmark"></i></button>
-    <h2>LET'S WORK</h2>
-    <p>Choose how you'd like to reach out. I typically respond within 24 hours.</p>
-    <div class="pop-acts">
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ayush.pratap.sde@gmail.com" target="_blank" class="popa popa-gold">Email Me</a>
-      <a href="https://wa.me/916306495211" target="_blank" class="popa popa-line">WhatsApp</a>
-      <a href="resume.pdf" download class="popa popa-line">Download Resume</a>
     </div>
   </div>
-</div>
 
-<!-- ── MOBILE MENU ── -->
-<div class="mob-veil" id="mobVeil" onclick="closeMob()"></div>
-<div class="mob-draw" id="mobDraw">
-  <a href="#about"    onclick="closeMob()">About</a>
-  <a href="#skills"   onclick="closeMob()">Skills</a>
-  <a href="#projects" onclick="closeMob()">Work</a>
-  <a href="#video"    onclick="closeMob()">Edits</a>
-  <a href="#services" onclick="closeMob()">Services</a>
-  <a href="#contact"  onclick="closeMob()">Contact</a>
-  <a href="resume.pdf" download onclick="closeMob()" style="color:var(--gold);margin-top:2rem;">Download CV</a>
-</div>
+  <!-- Copy Confirmation Toast -->
+  <div class="toast-seal" id="toast-seal" role="status" aria-live="polite" hidden>
+    COPIED TO CLIPBOARD &bull; ayush.pratap.sde@gmail.com
+  </div>
 
-<!-- ── BACK TO TOP ── -->
-<button id="btt" class="btt-btn" title="Back to top">
-  <i class="fa-solid fa-arrow-up"></i>
-</button>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
-</html> 
+</html>
