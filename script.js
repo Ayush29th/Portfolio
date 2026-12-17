@@ -11,58 +11,74 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ========================================================================
-     1. DAY SUN / NIGHT RONIN MODE TOGGLE
+     1. AUTOMATIC TIME-BASED THEME + MANUAL SESSION OVERRIDE
      ======================================================================== */
   const initRoninMode = () => {
     const root = document.documentElement;
     const toggleBtn = document.getElementById("ronin-mode-toggle");
     const labelEl = document.getElementById("ronin-label");
+    const autoTagEl = document.getElementById("ronin-auto-tag");
     const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-    let currentMode = "day";
-
-    const applyMode = (mode) => {
-      currentMode = mode === "night" ? "night" : "day";
-      root.setAttribute("data-mode", currentMode);
-
-      if (toggleBtn) {
-        toggleBtn.setAttribute("aria-pressed", String(currentMode === "night"));
-      }
-      if (labelEl) {
-        labelEl.textContent = currentMode === "night" ? "NIGHT RONIN" : "DAY SUN";
-      }
-      if (themeMeta) {
-        themeMeta.setAttribute("content", currentMode === "night" ? "#0D1017" : "#F3E7CC");
-      }
-
-      try {
-        localStorage.setItem("aps_ronin_mode", currentMode);
-      } catch (_) {
-        // Ignore storage restrictions
-      }
-
-      window.dispatchEvent(new CustomEvent("ronin:modechange", { detail: { mode: currentMode } }));
+    const getTimeBasedTheme = () => {
+      const hour = new Date().getHours();
+      return hour >= 6 && hour < 18 ? "day" : "night";
     };
 
+    let currentTheme = "day";
+    let isAutoMode = true;
+
+    const applyTheme = (theme, auto) => {
+      currentTheme = theme === "night" ? "night" : "day";
+      isAutoMode = Boolean(auto);
+      root.setAttribute("data-theme", currentTheme);
+
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-pressed", String(currentTheme === "night"));
+      }
+      if (labelEl) {
+        labelEl.textContent = currentTheme === "night" ? "[ \u263E NIGHT RONIN ]" : "[ \u2600 DAY SUN ]";
+      }
+      if (autoTagEl) {
+        autoTagEl.hidden = !isAutoMode;
+      }
+      if (themeMeta) {
+        themeMeta.setAttribute("content", currentTheme === "night" ? "#0D1017" : "#F3E7CC");
+      }
+
+      window.dispatchEvent(new CustomEvent("ronin:modechange", { detail: { theme: currentTheme } }));
+    };
+
+    let sessionOverride = null;
     try {
-      const saved = localStorage.getItem("aps_ronin_mode");
-      if (saved === "night" || saved === "day") {
-        currentMode = saved;
+      const stored = sessionStorage.getItem("userThemeOverride");
+      if (stored === "day" || stored === "night") {
+        sessionOverride = stored;
       }
     } catch (_) {
-      currentMode = "day";
+      sessionOverride = null;
     }
 
-    applyMode(currentMode);
+    if (sessionOverride) {
+      applyTheme(sessionOverride, false);
+    } else {
+      applyTheme(getTimeBasedTheme(), true);
+    }
 
     if (toggleBtn) {
       toggleBtn.addEventListener("click", () => {
-        applyMode(currentMode === "day" ? "night" : "day");
+        const nextTheme = currentTheme === "day" ? "night" : "day";
+        try {
+          sessionStorage.setItem("userThemeOverride", nextTheme);
+        } catch (_) {
+          // Ignore storage restrictions
+        }
+        applyTheme(nextTheme, false);
       });
     }
 
     return {
-      isNight: () => currentMode === "night",
+      isNight: () => currentTheme === "night",
     };
   };
 
@@ -148,22 +164,22 @@
 
         if (night) {
           const flicker = 0.72 + Math.sin(p.phase * 2.4) * 0.28;
-          const alpha = Math.max(0.18, p.alpha * flicker);
+          const alpha = Math.max(0.22, p.alpha * flicker);
           ctx.fillStyle = p.emberHot
-            ? `rgba(255, 148, 66, ${alpha})`
-            : `rgba(230, 57, 70, ${alpha})`;
-          ctx.shadowColor = "rgba(230, 57, 70, 0.85)";
-          ctx.shadowBlur = 8;
+            ? `rgba(255, 158, 44, ${alpha})`
+            : `rgba(255, 77, 77, ${alpha})`;
+          ctx.shadowColor = p.emberHot ? "rgba(255, 158, 44, 0.9)" : "rgba(255, 77, 77, 0.9)";
+          ctx.shadowBlur = 9;
           ctx.beginPath();
           ctx.arc(0, 0, p.size, 0, Math.PI * 2);
           ctx.fill();
         } else if (p.isPetal) {
-          ctx.fillStyle = `rgba(255, 250, 240, ${p.alpha})`;
+          ctx.fillStyle = `rgba(255, 253, 249, ${p.alpha})`;
           ctx.beginPath();
           ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = `rgba(255, 252, 245, ${p.alpha})`;
+          ctx.fillStyle = `rgba(255, 253, 249, ${p.alpha})`;
           ctx.beginPath();
           ctx.arc(0, 0, p.size, 0, Math.PI * 2);
           ctx.fill();

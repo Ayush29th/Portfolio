@@ -4,13 +4,18 @@
    ========================================================================== */
 
 :root,
-[data-mode="day"] {
-  --bg-parchment: #F3E7CC;
+[data-theme="day"] {
+  --bg-canvas: #F3E7CC;
   --bg-card: #EAE0C8;
-  --ink-black: #1C1D21;
-  --ink-navy: #1A2238;
-  --crimson-sun: #D9383A;
+  --text-primary: #1C1D21;
   --text-muted: #5A554C;
+  --border-ink: #1C1D21;
+  --accent-sun: #D9383A;
+
+  --bg-parchment: var(--bg-canvas);
+  --ink-black: var(--text-primary);
+  --ink-navy: #1A2238;
+  --crimson-sun: var(--accent-sun);
   --svg-ink: #1C1D21;
   --svg-contour: #F3E7CC;
   --nav-bg: rgba(243, 231, 204, 0.9);
@@ -28,22 +33,27 @@
   --font-mono: "Space Mono", monospace;
 }
 
-[data-mode="night"] {
-  --bg-parchment: #0D1017;
-  --bg-card: #141925;
-  --ink-black: #EDE6D6;
+[data-theme="night"] {
+  --bg-canvas: #0D1017;
+  --bg-card: #151A24;
+  --text-primary: #F3E7CC;
+  --text-muted: #9A958C;
+  --border-ink: #2E3545;
+  --accent-sun: #FF2E3B;
+
+  --bg-parchment: var(--bg-canvas);
+  --ink-black: var(--text-primary);
   --ink-navy: #19223B;
-  --crimson-sun: #E63946;
-  --text-muted: #9BA3B4;
+  --crimson-sun: var(--accent-sun);
   --svg-ink: #06080D;
-  --svg-contour: #E63946;
+  --svg-contour: #FF2E3B;
   --nav-bg: rgba(13, 16, 23, 0.92);
   --hero-halo: rgba(13, 16, 23, 0.88);
-  --border-subtle: rgba(237, 230, 214, 0.16);
-  --service-bg: #141925;
-  --service-ink: #EDE6D6;
+  --border-subtle: rgba(46, 53, 69, 0.75);
+  --service-bg: #151A24;
+  --service-ink: #F3E7CC;
   --footer-bg: #07090E;
-  --footer-ink: #EDE6D6;
+  --footer-ink: #F3E7CC;
 }
 
 *,
@@ -63,14 +73,30 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg-parchment);
-  color: var(--ink-black);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
   position: relative;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+svg path,
+svg circle,
+svg rect,
+svg polygon,
+.japanese-scroll,
+.dojo-card,
+.woodblock-plate,
+.torii-reel-card,
+.service-plaque,
+.contact-card,
+.hanko-metric-card,
+.github-telemetry-strip,
+.discipline-strip {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease;
 }
 
 h1, h2, h3, p, ul, ol {
@@ -170,7 +196,7 @@ button {
   border-radius: 50%;
   background-color: var(--ink-black);
   color: var(--bg-parchment);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   display: grid;
   place-items: center;
   transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
@@ -191,7 +217,7 @@ button {
 
 .rail-btn-accent:hover {
   background-color: var(--ink-black);
-  border-color: var(--ink-black);
+  border-color: var(--border-ink);
   color: var(--bg-parchment);
 }
 
@@ -223,7 +249,7 @@ button {
   width: 4px;
   height: 180px;
   background-color: var(--border-subtle);
-  border: 1px solid var(--ink-black);
+  border: 1px solid var(--border-ink);
   position: relative;
   overflow: hidden;
 }
@@ -319,37 +345,33 @@ button {
   gap: 0.45rem;
   padding: 0.36rem 0.72rem;
   background-color: var(--bg-card);
-  color: var(--ink-black);
-  border: 1.5px solid var(--ink-black);
-  box-shadow: 3px 3px 0 var(--crimson-sun);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-ink);
+  box-shadow: 3px 3px 0 var(--accent-sun);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.18s ease, background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
 
 .ronin-toggle:hover {
   transform: translate(-1px, -1px);
-  background-color: var(--crimson-sun);
+  background-color: var(--accent-sun);
   color: #F3E7CC;
 }
 
-.ronin-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: var(--crimson-sun);
-  border: 1px solid var(--ink-black);
-  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+.ronin-auto-tag {
+  padding: 0.08rem 0.32rem;
+  border: 1px solid currentColor;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
 }
 
-[data-mode="night"] .ronin-dot {
-  box-shadow: 0 0 8px var(--crimson-sun);
-}
-
-.ronin-toggle:hover .ronin-dot {
-  background-color: #F3E7CC;
+.ronin-auto-tag[hidden] {
+  display: none;
 }
 
 .nav-burger {
@@ -360,7 +382,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   background-color: var(--bg-card);
 }
 
@@ -377,7 +399,7 @@ button {
   right: 0;
   z-index: 95;
   background-color: var(--bg-parchment);
-  border-bottom: 1.5px solid var(--ink-black);
+  border-bottom: 1.5px solid var(--border-ink);
   padding: 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -412,7 +434,7 @@ button {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-bottom: 1.5px solid var(--ink-black);
+  border-bottom: 1.5px solid var(--border-ink);
 }
 
 .hero-branch {
@@ -538,8 +560,8 @@ button {
   transition: filter 0.35s ease;
 }
 
-[data-mode="night"] .crimson-sun-svg {
-  filter: drop-shadow(0 0 46px rgba(230, 57, 70, 0.72));
+[data-theme="night"] .crimson-sun-svg {
+  filter: drop-shadow(0 0 46px rgba(255, 46, 59, 0.78));
 }
 
 .layer-torii {
@@ -618,7 +640,7 @@ button {
   display: inline-block;
   padding: 0.28rem 0.95rem;
   background-color: var(--hero-halo);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   margin-bottom: 0.65rem;
 }
 
@@ -702,7 +724,7 @@ button {
   padding: 0.82rem 1.35rem;
   background-color: var(--ink-black);
   color: var(--bg-parchment);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   box-shadow: 4px 4px 0 var(--crimson-sun);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -714,7 +736,7 @@ button {
 .plaque-btn:hover {
   background-color: var(--crimson-sun);
   color: #F3E7CC;
-  border-color: var(--ink-black);
+  border-color: var(--border-ink);
   box-shadow: 4px 4px 0 var(--ink-black);
   transform: translate(-2px, -2px);
 }
@@ -733,7 +755,7 @@ button {
   padding: 0.82rem 1.25rem;
   background-color: var(--hero-halo);
   color: var(--ink-black);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
@@ -758,7 +780,7 @@ button {
   position: relative;
   margin-bottom: 2.35rem;
   padding-bottom: 1rem;
-  border-bottom: 1.5px solid var(--ink-black);
+  border-bottom: 1.5px solid var(--border-ink);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -800,7 +822,7 @@ button {
 .japanese-scroll {
   position: relative;
   background-color: var(--bg-card);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   box-shadow: 6px 6px 0 var(--ink-navy);
 }
 
@@ -818,7 +840,7 @@ button {
   width: 14px;
   height: 18px;
   background-color: var(--crimson-sun);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
 }
 
 .scroll-rod::before { left: -8px; }
@@ -871,7 +893,7 @@ button {
 
 .hanko-metric-card {
   background-color: var(--bg-parchment);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -923,7 +945,7 @@ button {
 .dojo-card {
   position: relative;
   background-color: var(--bg-card);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   padding: 1.6rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -986,7 +1008,7 @@ button {
 .dojo-tags li {
   padding: 0.3rem 0.6rem;
   background-color: var(--bg-parchment);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   font-family: var(--font-mono);
   font-size: 0.73rem;
   font-weight: 700;
@@ -1003,7 +1025,7 @@ button {
 
 .woodblock-plate {
   background-color: var(--bg-card);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
@@ -1072,7 +1094,7 @@ button {
 .plate-stack li {
   padding: 0.22rem 0.5rem;
   background-color: var(--bg-parchment);
-  border: 1px solid var(--ink-black);
+  border: 1px solid var(--border-ink);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
@@ -1106,7 +1128,7 @@ button {
 
 .torii-reel-card {
   background-color: var(--bg-card);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   display: flex;
   flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -1144,7 +1166,7 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0.65rem 0.9rem;
-  border-bottom: 1.5px solid var(--ink-black);
+  border-bottom: 1.5px solid var(--border-ink);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
@@ -1222,7 +1244,7 @@ button {
 .service-plaque {
   background-color: var(--service-bg);
   color: var(--service-ink);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   padding: 1.55rem;
   display: flex;
   flex-direction: column;
@@ -1257,7 +1279,7 @@ button {
 
 .contact-card {
   background-color: var(--bg-card);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   padding: 1.2rem 1.3rem;
   text-align: left;
   display: flex;
@@ -1407,7 +1429,7 @@ button {
 
 .disc-btn {
   padding: 0.5rem 0.9rem;
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
   background-color: var(--bg-parchment);
   color: var(--ink-black);
   font-family: var(--font-mono);
@@ -1421,7 +1443,7 @@ button {
 .disc-btn.is-active {
   background-color: var(--crimson-sun);
   color: #F3E7CC;
-  border-color: var(--ink-black);
+  border-color: var(--border-ink);
   box-shadow: 3px 3px 0 var(--ink-black);
   transform: translate(-1px, -1px);
 }
@@ -1433,7 +1455,7 @@ button {
 .github-telemetry-strip {
   margin-bottom: 1.75rem;
   background-color: var(--bg-card);
-  border: 1.5px solid var(--ink-black);
+  border: 1.5px solid var(--border-ink);
 }
 
 .gh-strip-head {
@@ -1442,7 +1464,7 @@ button {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.6rem 1rem;
-  border-bottom: 1.5px solid var(--ink-black);
+  border-bottom: 1.5px solid var(--border-ink);
   background-color: var(--bg-parchment);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -1480,7 +1502,7 @@ button {
 
 .gh-badge {
   padding: 0.14rem 0.42rem;
-  border: 1px solid var(--ink-black);
+  border: 1px solid var(--border-ink);
   background-color: var(--bg-parchment);
   color: var(--crimson-sun);
   font-size: 0.66rem;
@@ -1705,7 +1727,7 @@ button {
     flex-direction: row;
     padding: 0.35rem 0.55rem;
     background-color: var(--hero-halo);
-    border: 1.5px solid var(--ink-black);
+    border: 1.5px solid var(--border-ink);
   }
 
   .ink-scroll-rail { right: 6px; }
